@@ -1,0 +1,38 @@
+{
+	"name": "formhint/nette-forms",
+	"description": "Address autocomplete and field checks for Nette Forms, with the free formhint widget: data-formhint marks from PHP, Czech and Slovak notes, a DI extension and a Latte function.",
+	"type": "library",
+	"license": "MIT",
+	"keywords": ["nette", "forms", "address autocomplete", "address validation", "checkout", "formhint"],
+	"homepage": "https://formhint.com/blog/nette-forms-address-autocomplete/",
+	"support": {
+		"issues": "https://github.com/formhint/formhint-nette-forms/issues",
+		"source": "https://github.com/formhint/formhint-nette-forms",
+		"docs": "https://formhint.com/docs/"
+	},
+	"require": {
+		"php": ">=8.1",
+		"nette/di": "^3.2",
+		"nette/forms": "^3.2",
+		"nette/schema": "^1.3"
+	},
+	"require-dev": {
+		"latte/latte": "^3.0",
+		"nette/application": "^3.2",
+		"nette/tester": "^2.5"
+	},
+	"suggest": {
+		"latte/latte": "For the {formhintSrc()} function in templates"
+	},
+	"autoload": {
+		"psr-4": {
+			"Formhint\\Nette\\": "src/"
+		}
+	},
+	"scripts": {
+		"test": "tester tests -C"
+	},
+	"config": {
+		"sort-packages": true
+	}
+}
