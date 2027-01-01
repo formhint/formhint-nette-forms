@@ -53,13 +53,15 @@ final class Formhint
 
 	/**
 	 * The texts of the form's notes: a language (en, cs, sk) or the texts by note name. An empty text hides
-	 * that note. To change a few: Formhint::messages($form, ['zip' => ''] + Messages::of('cs')).
+	 * that note, and with it the ready-made text that offers the right value (zipTypo for zip). To change a
+	 * few: Formhint::messages($form, ['zip' => ''] + Messages::of('cs')).
 	 *
 	 * @param string|array<string, string> $messages
 	 */
 	public static function messages(Form $form, string|array $messages): void
 	{
-		foreach (is_string($messages) ? Messages::of($messages) : $messages as $name => $text) {
+		$texts = is_string($messages) ? Messages::of($messages) : Messages::withHidden($messages);
+		foreach ($texts as $name => $text) {
 			$form->setHtmlAttribute(Messages::attribute($name), $text);
 		}
 	}

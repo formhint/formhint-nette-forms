@@ -1,6 +1,6 @@
 # formhint for Nette Forms
 
-Address autocomplete and field checks for [Nette Forms](https://doc.nette.org/en/forms), with the free [formhint](https://formhint.com/) widget. You mark the fields in the form definition, add one script to the layout, and the street field starts suggesting streets with their postcode and town. A pick fills in the rest. When the customer leaves a field, a short note points out a mistyped email domain, a phone number its country doesn't have, a name that looks like keyboard mash, or an address whose parts don't fit together.
+Address autocomplete and field checks for [Nette Forms](https://doc.nette.org/en/forms), with the free [formhint](https://formhint.com/) widget. You mark the fields in the form definition, add one script to the layout, and the street field starts suggesting streets with their postcode and town. A pick fills in the rest. When the customer leaves a field, a short note points out an address whose parts don't fit together, an email address that can't receive mail, a phone number its country doesn't have, or a name that looks like keyboard mash. For a typing slip in the city, the street, the email's domain or the name, and for a wrong postcode, the note offers the right one as a button. Once the @ is typed, the email field lists gmail.com and the usual mailbox services of the country.
 
 No JavaScript to write. The notes never change what the customer typed and never stop a submit: Nette's own rules still decide what the server accepts.
 
@@ -91,7 +91,10 @@ use Formhint\Nette\Messages;
 Formhint::messages($form, ['zip' => ''] + Messages::of('cs'));
 ```
 
-The notes are `city`, `street`, `number`, `zip`, `email`, `emailTypo` (`{email}` becomes a button with the address most likely meant), `emailDisposable` (off unless you give a text), `phone`, `iban`, `name` and `company`.
+The notes are `city`, `street`, `number`, `zip`, `email`, `emailDisposable` (off unless you give a text), `phone`, `iban`, `name` and `company`. Five more name what was most likely meant, as a button that puts it in: `cityTypo` (`{city}` in the text becomes the button), `streetTypo` (`{street}`), `zipTypo` (`{zip}`), `emailTypo` (`{email}`) and `nameTypo` (`{name}`).
+
+- Hiding `city`, `street`, `zip` or `name` as above hides the ready-made text of its correction too. To show only the correction, word it yourself: `['zip' => '', 'zipTypo' => 'Patří k adrese PSČ {zip}?'] + Messages::of('cs')`.
+- Mistyped names are looked up in ten European countries, Czechia and Slovakia among them, with one more request per check, and only when the form has a `nameTypo` text. `['nameTypo' => ''] + Messages::of('cs')` turns that off.
 
 Word them as questions. Real delivered addresses still get a note now and then: in our audit of real checkout addresses, 96% of Czech and 90% of Slovak ones passed without one. "Zkontrolujte prosím" asks; "Neplatná adresa" accuses a customer who did nothing wrong.
 
@@ -138,7 +141,7 @@ The notes are hints. Keep the server rules loose for the address, don't make the
 
 - PHP 8.1 or later. Releases of `nette/http` without a security advisory need PHP 8.3, and Composer refuses the others by default.
 - `nette/forms` and `nette/di` 3.2 or later, Latte 3 for `{formhintSrc()}`.
-- A formhint API key. The free plan has up to 5 keys with 20,000 requests a day each. An address typed from scratch takes several requests.
+- A formhint API key. The free plan has up to 5 keys with 50,000 requests a day each. An address typed from scratch takes several requests.
 
 [Widget reference](https://formhint.com/docs/#widget) · [Autofill rules](https://formhint.com/docs/#autofill) · [Privacy](https://formhint.com/privacy/) · [Terms](https://formhint.com/terms/)
 
